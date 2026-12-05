@@ -1,0 +1,22 @@
+{
+  "nazvanie": "LLM Agent QA Demo",
+  "podzagolovok": "Как проверять LLM-агента до подключения настоящей модели",
+  "chto_delaet": [
+    "Демо-агент на FastAPI с детерминированными ответами: проверки воспроизводимы, ключ API и модель не нужны.",
+    "Тесты фиксируют контракт: обычный запрос, пустое сообщение, вопрос вне сценария, неизменная структура ответа.",
+    "Одна точка замены — build_answer: сюда подключается реальный провайдер, тесты остаются."
+  ],
+  "stek": [
+    "Python 3.11+",
+    "FastAPI, uvicorn",
+    "pytest, httpx"
+  ],
+  "rol": "Код и QA-сценарии",
+  "github": "https://github.com/aka-gst/llm-agent-qa-demo",
+  "kak_poprobovat": "pip install fastapi uvicorn pytest httpx && pytest; сервер: uvicorn app.main:app → POST /answer",
+  "versiya": "0.1.0",
+  "kadry": [
+    "kadr-1-pytest.png"
+  ],
+  "proverka": "05.12.2026: pytest — 4 passed; uvicorn поднят, три запроса curl в POST /answer (ok / error / needs_clarification), сервер погашен по PID. ДЕФЕКТ README: pip install -e .[dev] падает — setuptools видит два пакета (app, qa); нужно packages=[\"app\"] в pyproject."
+}
