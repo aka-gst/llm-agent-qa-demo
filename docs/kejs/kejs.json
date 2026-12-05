@@ -13,10 +13,10 @@
   ],
   "rol": "Код и QA-сценарии",
   "github": "https://github.com/aka-gst/llm-agent-qa-demo",
-  "kak_poprobovat": "pip install fastapi uvicorn pytest httpx && pytest; сервер: uvicorn app.main:app → POST /answer",
+  "kak_poprobovat": "python -m venv .venv && source .venv/bin/activate && pip install -e \".[dev]\" && pytest; сервер: uvicorn app.main:app → POST /answer",
   "versiya": "0.1.0",
   "kadry": [
     "kadr-1-pytest.png"
   ],
-  "proverka": "05.12.2026: pytest — 4 passed; uvicorn поднят, три запроса curl в POST /answer (ok / error / needs_clarification), сервер погашен по PID. ДЕФЕКТ README: pip install -e .[dev] падает — setuptools видит два пакета (app, qa); нужно packages=[\"app\"] в pyproject."
+  "proverka": "05.12.2026: в чистой копии и чистом venv (Python 3.12, zsh) — установка по README прошла, pytest 4 passed, uvicorn поднят, POST /answer → 200, сервер погашен по PID. Починена установка: setuptools видел два пакета (app, qa) — указан packages=[\"app\"]; .[dev] в кавычках для zsh."
 }
